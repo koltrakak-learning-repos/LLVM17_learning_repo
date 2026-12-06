@@ -2,7 +2,7 @@
 
 # Value
 
-A value represents data at runtime, and it is associated with a type known at compile-time, whereas types model compile-time information about values
+A value represents data at runtime (and it is associated with a type known at compile-time) whereas types model compile-time information about values
 
 Complementary to this, attributes attach compile-time information to operations
 
