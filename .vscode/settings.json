@@ -5,4 +5,5 @@
     "mlir.tablegen_compilation_databases": [
         "/home/kevin/Git_learning_repos/LLVM17_learning_repo/toy-external/build/tablegen_compile_commands.yml"
     ],
+    "cmake.sourceDirectory": "/home/kevin/GitRepos/LLVM17_learning_repo/toy-external",
 }
