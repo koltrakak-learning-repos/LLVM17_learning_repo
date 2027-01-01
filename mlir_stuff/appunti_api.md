@@ -6,8 +6,6 @@ A value represents data at runtime (and it is associated with a type known at co
 
 Complementary to this, attributes attach compile-time information to operations
 
-# ValueRange / TypeRange
-
 # ArrayRef
 
 Un ArrayRef<T> è essenzialmente
@@ -33,6 +31,25 @@ anziché
 
 SinkInfo classifySink(const SmallVector<ReductionLevel> &chain)
 ```
+
+# ValueRange / TypeRange
+
+This class provides an abstraction over the different types of ranges (as in foreach-able ranges) over Values.
+
+- rappresenta una **view** (i.e. **non-owning**) su una sequenza di Value
+  - siccome è non-owning non è consentito modificare gli elementi
+- può quindi rappresentare:
+  - OperandRange
+  - ResultRange
+  - ArrayRef<...>
+  - un singolo Value
+  - ...
+- ValueRange nasconde queste differenze dietro un'unica interfaccia iterabile, 
+  - in many cases, this prevents the need to explicitly materialize a SmallVector
+- this class should be used in places that are not suitable for a more derived type (e.g. ArrayRef)
+  - ArrayRef<...> richiede un array contiguo di puntatori/wrapper Value in memoria. 
+  - Se hai un OperandRange non puoi passarlo come ArrayRef<Value> a costo zero senza costruire un vettore temporaneo.
+
 
 # SmallVector
 
